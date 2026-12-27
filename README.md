@@ -9,5 +9,5 @@ geometric layouts, and subtle screen textures with custom
 styling for Markdown, callouts, and Dataview.
 
 Customize your workspace with Style Settings and extend it
-with Marathon Effects for pixelated transitions and custom
+with Marathon FX for pixelated transitions and custom
 graph node symbols.
