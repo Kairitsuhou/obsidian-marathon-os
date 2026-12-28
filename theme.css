@@ -1,5 +1,5 @@
 /*
-Marathon OS | 0.0.22 | Kairitsuhou
+Marathon OS | 0.1.1 | Kairitsuhou
 SPDX-License-Identifier: MIT
 The following license covers the original theme code. Fonts retain their own
 terms. See the notices following the HeroTitle font declarations.
@@ -32,294 +32,237 @@ name: Marathon OS
 id: ff-theme
 settings:
   - id: ff-palette-section
-    title: Foundations → Palette｜共用颜色（深色）
+    title: Colors
+    title.zh: 颜色
+    title.zh-TW: 顏色
     type: heading
     level: 1
-    collapsed: false
+    collapsed: true
   - id: ff-frame-background
-    title: 近黑色｜外围容器与 Dataview 深色元素
-    description: 侧栏、顶部栏、浮层，以及 Dataview 的深色文字、分隔线、输入控件和标签底色。
+    title: Window frame and sidebars
+    title.zh: 窗口和侧栏
+    title.zh-TW: 視窗與側邊欄
+    description: Also used for dark Dataview text and tags.
+    description.zh: 同时用于 Dataview 深色文字和标签底色。
+    description.zh-TW: 也用於 Dataview 深色文字與標籤底色。
     type: variable-color
     format: hex
     default: "#0e0e10"
+  - id: ff-view-background
+    title: Note background
+    title.zh: 正文背景
+    title.zh-TW: 筆記背景
+    type: variable-color
+    format: hex
+    default: "#0a0a0b"
   - id: ff-callout-body-background
-    title: 深色卡面｜Callout、表格浅色行与设置名称区
-    description: 共用同一深色卡面颜色；表格深色行仍独立。
+    title: Dark card surface
+    title.zh: 深色卡面
+    title.zh-TW: 深色卡片背景
+    description: Callout bodies, lighter table rows, setting labels and dropdowns.
+    description.zh: 用于提示块正文、表格浅色行、设置名称区和下拉框。
+    description.zh-TW: 用於提示區塊內文、表格淺色列、設定名稱區與下拉選單。
     type: variable-color
     format: hex
     default: "#151619"
-  - id: ff-scrollbar-track
-    title: 深灰色｜滚动条轨道与 HeroTitle 文字
-    description: 合并原来的 #191a1e 与 #1c1c1c。
-    type: variable-color
-    format: hex
-    default: "#191a1e"
-  - id: ff-button-hover
-    title: 交互灰色｜按钮悬停与滚动条滑块
-    description: 按钮选中状态仍使用独立设置。
-    type: variable-color
-    format: hex
-    default: "#272930"
   - id: ff-dv-background
-    title: 中灰色｜Dataview 卡面、设置控件与提示文字
-    description: 合并原来的 #989aa4、#9a9da6 与 #9b9ea7。
+    title: Light card surface
+    title.zh: 浅色卡面
+    title.zh-TW: 淺色卡片背景
+    description: Dataview cards, settings controls, search fields and tooltip text.
+    description.zh: 用于 Dataview 卡片、设置控件区、搜索框和提示文字。
+    description.zh-TW: 用於 Dataview 卡片、設定控制區、搜尋框與提示文字。
     type: variable-color
     format: hex
     default: "#9a9da6"
   - id: ff-tag-color
-    title: 浅灰文字与图标｜正文、按钮及 Dataview
-    description: 正文与原白色文字、图标共用；保留黑字、强调色及提示文字的独立配色。
+    title: Text and icons
+    title.zh: 正文和图标
+    title.zh-TW: 內文與圖示
     type: variable-color
     format: hex
     default: "#dfdfdf"
-  - id: ff-view-section
-    title: Window → Workspace｜视图容器（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-view-background
-    title: 正文标签组、视图标题栏与内容区背景
+  - id: ff-heading-darkest
+    title: Darkest heading (H6)
+    title.zh: 最深一级标题（H6）
+    title.zh-TW: 最深一級標題（H6）
     type: variable-color
     format: hex
-    default: "#0a0a0b"
-  - id: ff-border-section
-    title: Window → Workspace｜容器边线（深色）
+    default: "#808080"
+  - id: ff-accent-foreground
+    title: Text and icons on accent backgrounds
+    title.zh: 强调色上的文字和图标
+    title.zh-TW: 強調色上的文字與圖示
+    type: variable-color
+    format: hex
+    default: "#000000"
+  - id: ff-accent-button-hover
+    title: Accent button on hover
+    title.zh: 强调色按钮悬停
+    title.zh-TW: 強調色按鈕懸停
+    type: variable-color
+    format: hex
+    default: "#86B604"
+  - id: ff-button-selected
+    title: Selected buttons and dialog buttons
+    title.zh: 选中按钮和弹窗按钮
+    title.zh-TW: 選取的按鈕與對話框按鈕
+    type: variable-color
+    format: hex
+    default: "#1e1f24"
+  - id: ff-button-hover
+    title: Button hover and scrollbar thumb
+    title.zh: 按钮悬停和滚动条滑块
+    title.zh-TW: 按鈕懸停與捲軸滑塊
+    type: variable-color
+    format: hex
+    default: "#272930"
+  - id: ff-scrollbar-track
+    title: Scrollbar track and hero title text
+    title.zh: 滚动条轨道和主视觉标题文字
+    title.zh-TW: 捲軸軌道與主視覺標題文字
+    type: variable-color
+    format: hex
+    default: "#191a1e"
+  - id: ff-settings-category-background
+    title: Selected settings category
+    title.zh: 当前设置分类
+    title.zh-TW: 目前的設定分類
+    type: variable-color
+    format: hex
+    default: "#d3d3d5"
+  - id: ff-table-row-dark
+    title: Markdown table alternate rows
+    title.zh: Markdown 表格深色行
+    title.zh-TW: Markdown 表格深色列
+    type: variable-color
+    format: hex
+    default: "#060607"
+  - id: ff-dv-header
+    title: Dataview headers
+    title.zh: Dataview 表头和标题
+    title.zh-TW: Dataview 表頭與標題
+    type: variable-color
+    format: hex
+    default: "#808390"
+  - id: cards-border-color
+    title: Dataview card border
+    title.zh: Dataview 卡片边框
+    title.zh-TW: Dataview 卡片邊框
+    type: variable-color
+    format: hex
+    default: "#4c5054"
+  - id: ff-callout-blue
+    title: Callout · Note, info, to-do
+    title.zh: 提示块 · 笔记、信息、待办
+    title.zh-TW: 提示區塊 · 筆記、資訊、待辦
+    type: variable-color
+    format: hex
+    default: "#0769E5"
+  - id: ff-callout-cyan
+    title: Callout · Summary, tip, important
+    title.zh: 提示块 · 摘要、提示、重要
+    title.zh-TW: 提示區塊 · 摘要、提示、重要
+    type: variable-color
+    format: hex
+    default: "#07C5D8"
+  - id: ff-callout-green
+    title: Callout · Success
+    title.zh: 提示块 · 成功
+    title.zh-TW: 提示區塊 · 成功
+    type: variable-color
+    format: hex
+    default: "#00C52D"
+  - id: ff-callout-orange
+    title: Callout · Question, warning
+    title.zh: 提示块 · 问题、警告
+    title.zh-TW: 提示區塊 · 問題、警告
+    type: variable-color
+    format: hex
+    default: "#E56507"
+  - id: ff-callout-red
+    title: Callout · Failure, danger, bug
+    title.zh: 提示块 · 失败、危险、错误
+    title.zh-TW: 提示區塊 · 失敗、危險、錯誤
+    type: variable-color
+    format: hex
+    default: "#E50709"
+  - id: ff-callout-purple
+    title: Callout · Example
+    title.zh: 提示块 · 示例
+    title.zh-TW: 提示區塊 · 範例
+    type: variable-color
+    format: hex
+    default: "#BA66E5"
+  - id: bannericon-outline-color
+    title: Avatar PNG outline
+    title.zh: 头像 PNG 轮廓
+    title.zh-TW: 頭像 PNG 輪廓
+    type: variable-color
+    format: hex
+    default: "#ffffff"
+  - id: ff-other-section
+    title: Other
+    title.zh: 其他
+    title.zh-TW: 其他
     type: heading
     level: 1
-    collapsed: false
+    collapsed: true
   - id: ff-hide-container-borders
-    title: 隐藏容器描边
+    title: Hide pane borders
+    title.zh: 隐藏容器描边
+    title.zh-TW: 隱藏面板邊框
     type: class-toggle
     default: true
-  - id: ff-scrollbar-section
-    title: Components → Scrollbar｜滚动条（深色）
-    type: heading
-    level: 1
-    collapsed: false
+  - id: ff-status-bar-floating
+    title: Floating status bar
+    title.zh: 悬浮状态栏
+    title.zh-TW: 浮動狀態列
+    type: class-toggle
+    default: true
   - id: ff-scrollbar-width
-    title: 滚动条宽度
+    title: Scrollbar width
+    title.zh: 滚动条宽度
+    title.zh-TW: 捲軸寬度
     type: variable-number-slider
     default: 10
     min: 4
     max: 16
     step: 1
     format: px
-  - id: ff-tag-section
-    title: Components → Tags｜标签（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-tag-radius
-    title: 标签圆角
-    type: variable-number-slider
-    default: 4
-    min: 0
-    max: 16
-    step: 1
-    format: px
-  - id: ff-button-section
-    title: Components → Buttons｜方案 1（深色强调色底）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-accent-foreground
-    title: 强调色背景上的文字与图标
-    type: variable-color
-    format: hex
-    default: "#000000"
-  - id: ff-accent-button-hover
-    title: 方案 1 按钮悬停底色
-    type: variable-color
-    format: hex
-    default: "#86B604"
-  - id: ff-button-neutral-section
-    title: Components → Buttons｜方案 2（深色非强调色底）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-button-selected
-    title: 方案 2 选中底色
-    type: variable-color
-    format: hex
-    default: "#1e1f24"
-  - id: ff-settings-section
-    title: Components → Settings｜设置项（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-settings-category-background
-    title: 设置分类选中与悬停底色
-    type: variable-color
-    format: hex
-    default: "#d3d3d5"
-  - id: ff-settings-radius
-    title: 设置项圆角
-    type: variable-number-slider
-    default: 8
-    min: 0
-    max: 24
-    step: 1
-    format: px
-  - id: ff-settings-inner-radius
-    title: 浅灰操作区内的控件圆角
-    type: variable-number-slider
-    default: 4
-    min: 0
-    max: 12
-    step: 1
-    format: px
-  - id: ff-settings-native-picker
-    title: 统一设置下拉弹层与滚动条
-    description: 保留原生选择与键盘操作；关闭后使用系统默认下拉弹层。
-    type: class-toggle
-    default: true
-  - id: ff-toggle-section
-    title: Components → Toggle｜设置开关（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-toggle-width
-    title: 开关宽度
-    type: variable-number-slider
-    default: 38
-    min: 30
-    max: 64
-    step: 2
-    format: px
-  - id: ff-toggle-thumb-size
-    title: 滑块尺寸
-    type: variable-number-slider
-    default: 14
-    min: 10
-    max: 24
-    step: 2
-    format: px
-  - id: ff-toggle-radius
-    title: 轨道圆角
-    type: variable-number-slider
-    default: 5
-    min: 0
-    max: 16
-    step: 1
-    format: px
-  - id: ff-toggle-thumb-radius
-    title: 滑块圆角
-    type: variable-number-slider
-    default: 3
-    min: 0
-    max: 12
-    step: 1
-    format: px
-  - id: ff-heading-section
-    title: Editor → Headings｜正文标题（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-heading-grayscale
-    title: 启用中性灰标题层级
-    description: H1 跟随共用浅灰文字，H2–H6 按感知亮度均匀递减；仅调整最深一级即可同步改变整个梯度。
-    type: class-toggle
-    default: true
-  - id: ff-heading-darkest
-    title: H6 最深标题色
-    type: variable-color
-    format: hex
-    default: "#808080"
-  - id: ff-divider-section
-    title: Editor → Horizontal rule｜分割线（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-divider-gap
-    title: 分割线上下间距
-    type: variable-number-slider
-    default: 8
-    min: 0
-    max: 32
-    step: 1
-    format: px
-  - id: ff-table-section
-    title: Editor → Table｜Markdown 表格（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-table-row-dark
-    title: 深色行底色
-    type: variable-color
-    format: hex
-    default: "#060607"
-  - id: ff-table-radius
-    title: 表格圆角（选框自动贴合）
-    type: variable-number-slider
-    default: 8
-    min: 0
-    max: 20
-    step: 1
-    format: px
-  - id: ff-dataview-section
-    title: Plugins → Dataview｜合约容器（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-dv-header
-    title: 标题分区底色
-    type: variable-color
-    format: hex
-    default: "#808390"
-  - id: ff-dv-gap
-    title: 独立条目间距（列表、卡片与瀑布流）
-    type: variable-number-slider
-    default: 12
-    min: 0
-    max: 48
-    step: 1
-    format: px
-  - id: ff-dv-container-padding
-    title: TASK 与 LIST 容器四周内距
-    type: variable-number-slider
-    default: 12
-    min: 0
-    max: 40
-    step: 1
-    format: px
-  - id: ff-dv-task-row-gap
-    title: TASK 内部间距（父子行、同级行与图文间隔）
-    type: variable-number-slider
-    default: 8
-    min: 0
-    max: 24
-    step: 1
-    format: px
-  - id: ff-dv-task-hover-lighten
-    title: TASK 当前行悬停提亮幅度
-    type: variable-number-slider
-    default: 8
-    min: 0
-    max: 30
-    step: 1
-    format: "%"
-  - id: ff-scanline-section
-    title: Foundations → Surface texture｜全局杂色与横纹（深色）
-    type: heading
-    level: 1
-    collapsed: false
+  - id: ff-content-texture
+    title: Workspace pattern
+    title.zh: 内容区纹理
+    title.zh-TW: 內容區紋理
+    description: 01 Off · 02 Grid · 03 Crosses · 04 Diamonds · 05 Broken squares · 06 Dots
+    description.zh: 01 关闭 · 02 细线网格 · 03 十字阵列 · 04 菱形标记 · 05 断线方块 · 06 像素点阵
+    description.zh-TW: 01 關閉 · 02 細線網格 · 03 十字陣列 · 04 菱形標記 · 05 斷線方塊 · 06 像素點陣
+    type: class-select
+    default: ff-texture-grid
+    allowEmpty: false
+    options:
+      - label: "01"
+        value: ff-texture-none
+      - label: "02"
+        value: ff-texture-grid
+      - label: "03"
+        value: ff-texture-crosses
+      - label: "04"
+        value: ff-texture-registration
+      - label: "05"
+        value: ff-texture-fragments
+      - label: "06"
+        value: ff-texture-pixels
   - id: ff-container-scanlines
-    title: 启用横纹
+    title: Show scanlines
+    title.zh: 显示横纹
+    title.zh-TW: 顯示橫紋
     type: class-toggle
     default: true
-  - id: ff-container-grain
-    title: 启用彩色杂色
-    type: class-toggle
-    default: true
-  - id: ff-grain-scale
-    title: 杂色尺寸倍率
-    type: variable-number-slider
-    default: 1
-    min: 1
-    max: 3
-    step: 0.25
   - id: ff-scanline-opacity
-    title: 横纹强度
+    title: Scanline opacity
+    title.zh: 横纹强度
+    title.zh-TW: 橫紋強度
     type: variable-number-slider
     default: 12
     min: 0
@@ -327,54 +270,148 @@ settings:
     step: 1
     format: "%"
   - id: ff-scanline-spacing
-    title: 横纹间隔
+    title: Scanline spacing
+    title.zh: 横纹间距
+    title.zh-TW: 橫紋間距
     type: variable-number-slider
     default: 3.6
     min: 2
     max: 8
     step: 0.1
     format: px
-  - id: ff-callout-section
-    title: Editor → Callout｜标题与正文（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-callout-blue
-    title: Note／Info／Todo 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#0769E5"
-  - id: ff-callout-cyan
-    title: Abstract／Tip／Important 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#07C5D8"
-  - id: ff-callout-green
-    title: Success 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#00C52D"
-  - id: ff-callout-orange
-    title: Question／Warning 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#E56507"
-  - id: ff-callout-red
-    title: Failure／Danger／Bug 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#E50709"
-  - id: ff-callout-purple
-    title: Example 默认标题底色
-    type: variable-color
-    format: hex
-    default: "#BA66E5"
+  - id: ff-container-grain
+    title: Show color grain
+    title.zh: 显示彩色杂色
+    title.zh-TW: 顯示彩色雜訊
+    type: class-toggle
+    default: true
+  - id: ff-grain-scale
+    title: Grain scale
+    title.zh: 杂色尺寸倍率
+    title.zh-TW: 雜訊大小倍率
+    type: variable-number-slider
+    default: 1
+    min: 1
+    max: 3
+    step: 0.25
+  - id: ff-settings-radius
+    title: Settings and search field corner radius
+    title.zh: 设置项和搜索框圆角
+    title.zh-TW: 設定項目與搜尋框圓角
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  - id: ff-settings-inner-radius
+    title: Settings control corner radius
+    title.zh: 设置控件圆角
+    title.zh-TW: 設定控制項圓角
+    type: variable-number-slider
+    default: 4
+    min: 0
+    max: 12
+    step: 1
+    format: px
+  - id: ff-settings-native-picker
+    title: Style dropdown menus and scrollbars
+    title.zh: 统一下拉菜单和滚动条样式
+    title.zh-TW: 統一下拉選單與捲軸樣式
+    description: Turn off to use the system picker.
+    description.zh: 关闭后使用系统原生下拉菜单。
+    description.zh-TW: 關閉後使用系統原生下拉選單。
+    type: class-toggle
+    default: true
+  - id: ff-toggle-width
+    title: Switch width
+    title.zh: 开关宽度
+    title.zh-TW: 開關寬度
+    type: variable-number-slider
+    default: 38
+    min: 30
+    max: 64
+    step: 2
+    format: px
+  - id: ff-toggle-radius
+    title: Switch track corner radius
+    title.zh: 开关轨道圆角
+    title.zh-TW: 開關軌道圓角
+    type: variable-number-slider
+    default: 5
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  - id: ff-toggle-thumb-size
+    title: Switch thumb size
+    title.zh: 开关滑块尺寸
+    title.zh-TW: 開關滑塊大小
+    type: variable-number-slider
+    default: 14
+    min: 10
+    max: 24
+    step: 2
+    format: px
+  - id: ff-toggle-thumb-radius
+    title: Switch thumb corner radius
+    title.zh: 开关滑块圆角
+    title.zh-TW: 開關滑塊圓角
+    type: variable-number-slider
+    default: 3
+    min: 0
+    max: 12
+    step: 1
+    format: px
+  - id: ff-heading-grayscale
+    title: Grayscale headings
+    title.zh: 灰度标题层级
+    title.zh-TW: 灰階標題層級
+    description: Headings fade from the body text color at H1 to the H6 color.
+    description.zh: 从正文颜色逐级过渡到 H6 的颜色。
+    description.zh-TW: 從內文顏色逐級過渡到 H6 的顏色。
+    type: class-toggle
+    default: true
+  - id: ff-tag-radius
+    title: Tag corner radius
+    title.zh: 标签圆角
+    title.zh-TW: 標籤圓角
+    type: variable-number-slider
+    default: 4
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  - id: ff-divider-gap
+    title: Horizontal rule spacing
+    title.zh: 分割线上下间距
+    title.zh-TW: 分隔線上下間距
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 32
+    step: 1
+    format: px
+  - id: ff-table-radius
+    title: Markdown table corner radius
+    title.zh: Markdown 表格圆角
+    title.zh-TW: Markdown 表格圓角
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 20
+    step: 1
+    format: px
   - id: ff-callout-title-print
-    title: 启用 Callout 标题底色印花
+    title: Callout title watermark
+    title.zh: 提示块标题印花
+    title.zh-TW: 提示區塊標題浮水印
     type: class-toggle
     default: true
   - id: ff-callout-print-size
-    title: 标题印花字号
+    title: Callout watermark size
+    title.zh: 提示块印花字号
+    title.zh-TW: 提示區塊浮水印字級
     type: variable-number-slider
     default: 72
     min: 24
@@ -382,7 +419,9 @@ settings:
     step: 4
     format: px
   - id: ff-callout-print-opacity
-    title: 标题印花可见度
+    title: Callout watermark opacity
+    title.zh: 提示块印花不透明度
+    title.zh-TW: 提示區塊浮水印不透明度
     type: variable-number-slider
     default: 4
     min: 0
@@ -390,7 +429,9 @@ settings:
     step: 1
     format: "%"
   - id: ff-callout-title-height
-    title: Callout 标题最小高度
+    title: Minimum callout header height
+    title.zh: 提示块标题最小高度
+    title.zh-TW: 提示區塊標題最小高度
     type: variable-number-slider
     default: 40
     min: 24
@@ -398,7 +439,9 @@ settings:
     step: 2
     format: px
   - id: ff-callout-icon-width
-    title: Callout 图标分区宽度
+    title: Callout icon area width
+    title.zh: 提示块图标区宽度
+    title.zh-TW: 提示區塊圖示區寬度
     type: variable-number-slider
     default: 44
     min: 24
@@ -406,63 +449,376 @@ settings:
     step: 2
     format: px
   - id: ff-callout-radius
-    title: Callout 外轮廓圆角
+    title: Callout corner radius
+    title.zh: 提示块圆角
+    title.zh-TW: 提示區塊圓角
     type: variable-number-slider
     default: 8
     min: 0
     max: 20
     step: 1
     format: px
-  - id: ff-status-bar-section
-    title: Window → Status bar｜状态栏（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-status-bar-floating
-    title: 悬浮状态栏
-    type: class-toggle
-    default: true
-  - id: ff-texture-section
-    title: Window → Workspace｜内容区几何纹理（深色）
-    type: heading
-    level: 1
-    collapsed: false
-  - id: ff-content-texture
-    title: 纹理样式
-    type: class-select
-    default: ff-texture-grid
-    allowEmpty: false
+  - id: ff-dv-gap
+    title: Dataview item spacing
+    title.zh: Dataview 条目间距
+    title.zh-TW: Dataview 項目間距
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 48
+    step: 1
+    format: px
+  - id: ff-dv-container-padding
+    title: Dataview list and task padding
+    title.zh: Dataview 列表和任务内边距
+    title.zh-TW: Dataview 清單與任務內距
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  - id: ff-dv-task-row-gap
+    title: Dataview task spacing
+    title.zh: Dataview 任务行间距
+    title.zh-TW: Dataview 任務列間距
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  - id: ff-dv-task-hover-lighten
+    title: Dataview task highlight on hover
+    title.zh: Dataview 任务悬停提亮幅度
+    title.zh-TW: Dataview 任務懸停提亮幅度
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 30
+    step: 1
+    format: "%"
+  - id: cards-min-width
+    title: Minimum card width
+    title.zh: 卡片最小宽度
+    title.zh-TW: 卡片最小寬度
+    type: variable-number-slider
+    default: 180
+    min: 100
+    max: 400
+    step: 10
+    format: px
+  - id: cards-padding
+    title: Card padding
+    title.zh: 卡片内边距
+    title.zh-TW: 卡片內距
+    type: variable-number-slider
+    default: 1.2
+    min: 0
+    max: 3
+    step: 0.1
+    format: em
+  - id: cards-border-width
+    title: Card border width
+    title.zh: 卡片边框宽度
+    title.zh-TW: 卡片邊框寬度
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 5
+    step: 0.5
+    format: px
+  - id: cards-border-radius
+    title: Card corner radius
+    title.zh: 卡片圆角
+    title.zh-TW: 卡片圓角
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 30
+    step: 1
+    format: px
+  - id: cards-image-height
+    title: Maximum card image height
+    title.zh: 卡片图片最大高度
+    title.zh-TW: 卡片圖片最大高度
+    type: variable-number-slider
+    default: 400
+    min: 100
+    max: 1000
+    step: 25
+    format: px
+  - id: cards-normal-image-fit
+    title: Card image fit
+    title.zh: 卡片图片显示方式
+    title.zh-TW: 卡片圖片顯示方式
+    description: 01 Contain · 02 Cover · 03 Stretch
+    description.zh: 01 完整显示 · 02 铺满裁切 · 03 拉伸
+    description.zh-TW: 01 完整顯示 · 02 填滿裁切 · 03 拉伸
+    type: variable-select
+    default: contain
     options:
-      - label: 关闭
-        value: ff-texture-none
-      - label: 十字细线网格
-        value: ff-texture-grid
-      - label: 纯十字阵列
-        value: ff-texture-crosses
-      - label: 菱形定位标记
-        value: ff-texture-registration
-      - label: 断线方块定位
-        value: ff-texture-fragments
-      - label: 圆角像素点阵
-        value: ff-texture-pixels
+      - label: "01"
+        value: contain
+      - label: "02"
+        value: cover
+      - label: "03"
+        value: fill
+  - id: cards-cover-opacity
+    title: Card cover opacity
+    title.zh: 卡片封面不透明度
+    title.zh-TW: 卡片封面不透明度
+    type: variable-number-slider
+    default: 0.18
+    min: 0
+    max: 1
+    step: 0.01
+  - id: cards-cover-overlay
+    title: Card cover overlay strength
+    title.zh: 卡片封面遮罩强度
+    title.zh-TW: 卡片封面遮罩強度
+    type: variable-number-slider
+    default: 18
+    min: 0
+    max: 100
+    step: 1
+    format: "%"
+  - id: cards-cover-right-offset
+    title: Card cover offset to the right
+    title.zh: 卡片封面右移距离
+    title.zh-TW: 卡片封面右移距離
+    type: variable-number-slider
+    default: 50
+    min: 0
+    max: 100
+    step: 5
+    format: "%"
+  - id: waterfall-column-width
+    title: Masonry column width
+    title.zh: 瀑布流列宽
+    title.zh-TW: 瀑布流欄寬
+    type: variable-number-slider
+    default: 180
+    min: 100
+    max: 400
+    step: 10
+    format: px
+  - id: inline-title-font-size
+    title: Hero title font size
+    title.zh: 主视觉标题字号
+    title.zh-TW: 主視覺標題字級
+    type: variable-number
+    default: 8
+    min: 1
+    max: 12
+    step: 0.1
+    format: em
+  - id: inline-title-font-weight
+    title: Hero title font weight
+    title.zh: 主视觉标题字重
+    title.zh-TW: 主視覺標題字重
+    description: 400 Regular · 700 Bold (simulated for the embedded font)
+    description.zh: 400 常规 · 700 粗体（内嵌字体由浏览器合成粗体）
+    description.zh-TW: 400 一般 · 700 粗體（內嵌字型由瀏覽器模擬粗體）
+    type: variable-select
+    default: "400"
+    options:
+      - label: "400"
+        value: "400"
+      - label: "700"
+        value: "700"
+  - id: hero-title-letter-spacing
+    title: Hero title letter spacing
+    title.zh: 主视觉标题字间距
+    title.zh-TW: 主視覺標題字距
+    type: variable-number
+    default: 0
+    min: -0.08
+    max: 0.2
+    step: 0.01
+    format: em
+  - id: hero-title-position-x
+    title: Hero title horizontal position
+    title.zh: 主视觉标题水平位置
+    title.zh-TW: 主視覺標題水平位置
+    type: variable-number
+    default: 10
+    min: -500
+    max: 500
+    step: 1
+    format: px
+  - id: hero-title-position-y
+    title: Hero title vertical position
+    title.zh: 主视觉标题垂直位置
+    title.zh-TW: 主視覺標題垂直位置
+    type: variable-number
+    default: 60
+    min: -200
+    max: 500
+    step: 1
+    format: px
+  - id: hero-title-cjk-download
+    title: Chinese display font
+    title.zh: 中文标题字体下载
+    title.zh-TW: 中文標題字型下載
+    description: |-
+      Install ZCOOL QingKe HuangYou locally, then restart Obsidian if needed.
+
+      [Download TTF](https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf) · [License](https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt)
+    description.zh: |-
+      下载并安装站酷庆科黄油体，若未生效请重启 Obsidian。
+
+      [下载字体](https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf) · [字体许可](https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt)
+    description.zh-TW: |-
+      下載並安裝站酷慶科黃油體，若未生效請重新啟動 Obsidian。
+
+      [下載字型](https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf) · [字型授權](https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt)
+    type: info-text
+    markdown: true
+  - id: hero-title-cjk-font
+    title: Custom Chinese font
+    title.zh: 自定义中文标题字体
+    title.zh-TW: 自訂中文標題字型
+    description: Enter an installed font name. Latin letters still use MARATYPE.
+    description.zh: 填写已安装的字体名称。英文仍使用 MARATYPE。
+    description.zh-TW: 輸入已安裝的字型名稱。英文仍使用 MARATYPE。
+    type: variable-text
+    default: ZCOOL QingKe HuangYou
+  - id: hero-title-ja-font
+    title: Japanese fallback font
+    title.zh: 日文后备字体
+    title.zh-TW: 日文備用字型
+    description: Install the fallback font locally to display missing Japanese characters.
+    description.zh: 需要在本机安装后备字体，以补足缺失的日文字符。
+    description.zh-TW: 請在本機安裝備用字型，補足缺少的日文字元。
+    type: variable-text
+    default: Marathon OS Hero JA
+  - id: banner-height
+    title: Banner height
+    title.zh: 头图高度
+    title.zh-TW: 頁首圖片高度
+    type: variable-number
+    default: 200
+    format: px
+  - id: banner-radius
+    title: Banner corner radius
+    title.zh: 头图圆角
+    title.zh-TW: 頁首圖片圓角
+    type: variable-number
+    default: 16
+    format: px
+  - id: banner-gap
+    title: Space below banner
+    title.zh: 头图下方间距
+    title.zh-TW: 頁首圖片下方間距
+    type: variable-number
+    default: 20
+    format: px
+  - id: banner-top-gap
+    title: Space above banner
+    title.zh: 头图上方间距
+    title.zh-TW: 頁首圖片上方間距
+    type: variable-number
+    default: 0
+    min: 0
+    max: 200
+    step: 1
+    format: px
+  - id: banner-position-y
+    title: Banner vertical focal point
+    title.zh: 头图垂直焦点
+    title.zh-TW: 頁首圖片垂直焦點
+    type: variable-number
+    default: 50
+    min: 0
+    max: 100
+    step: 1
+    format: "%"
+  - id: bannericon-top
+    title: Avatar vertical offset
+    title.zh: 头像垂直偏移
+    title.zh-TW: 頭像垂直偏移
+    description: avatarl · left, avatarc · center, avatarr · right
+    description.zh: avatarl 居左 · avatarc 居中 · avatarr 居右
+    description.zh-TW: avatarl 靠左 · avatarc 置中 · avatarr 靠右
+    type: variable-number
+    default: 7
+    format: em
+  - id: bannericon-size
+    title: Avatar size
+    title.zh: 头像尺寸
+    title.zh-TW: 頭像大小
+    type: variable-number
+    default: 5
+    format: em
+  - id: bannericon-radius-circle
+    title: Avatar corner radius
+    title.zh: 头像圆角
+    title.zh-TW: 頭像圓角
+    type: variable-number
+    default: 50
+    format: px
+  - id: bannericon-border-width
+    title: Avatar border width
+    title.zh: 头像边框宽度
+    title.zh-TW: 頭像邊框寬度
+    type: variable-number
+    default: 0.175
+    format: em
+  - id: bannericon-outline-width
+    title: Avatar PNG outline width
+    title.zh: 头像 PNG 轮廓宽度
+    title.zh-TW: 頭像 PNG 輪廓寬度
+    type: variable-number
+    default: 2
+    min: 0
+    max: 10
+    step: 1
+    format: px
 */
 
 /* ===== 全局颜色与原生角色 ===== */
 
+/* 共用颜色和尺寸的默认值保持低优先级，允许 Style Settings 和片段覆盖。 */
+:where(body.theme-dark) {
+  --ff-frame-background: #0e0e10;
+  --ff-callout-body-background: #151619;
+  --ff-dv-background: #9a9da6;
+  --ff-tag-color: #dfdfdf;
+  --ff-accent-foreground: #000000;
+  --ff-accent-button-hover: #86B604;
+  --ff-button-selected: #1e1f24;
+  --ff-button-hover: #272930;
+  --ff-scrollbar-track: #191a1e;
+  --ff-settings-category-background: #d3d3d5;
+  --ff-dv-header: #808390;
+  --ff-callout-blue: #0769E5;
+  --ff-callout-cyan: #07C5D8;
+  --ff-callout-orange: #E56507;
+  --ff-callout-red: #E50709;
+  --bannericon-outline-color: #ffffff;
+
+  --ff-settings-radius: 8px;
+  --ff-settings-inner-radius: 4px;
+  --ff-table-radius: 8px;
+  --ff-dv-gap: 12px;
+  --ff-dv-task-row-gap: 8px;
+}
+
 body.theme-dark {
   --ff-tab-strip-background: #000;
-  --tab-container-background: var(--ff-frame-background, #0e0e10);
-  --titlebar-background: var(--ff-frame-background, #0e0e10);
-  --titlebar-background-focused: var(--ff-frame-background, #0e0e10);
+  --tab-container-background: var(--ff-frame-background);
+  --titlebar-background: var(--ff-frame-background);
+  --titlebar-background-focused: var(--ff-frame-background);
   --ribbon-background: var(--color-accent);
   --ribbon-background-collapsed: var(--color-accent);
   --status-bar-background: var(--color-accent);
   --status-bar-text-color: var(--text-on-accent);
-  --text-on-accent: var(--ff-accent-foreground, #000);
+  --text-on-accent: var(--ff-accent-foreground);
 
   /* 亮色强调背景会让 Obsidian 将 --text-on-accent 指向反色变量，二者须独立取值。 */
-  --text-on-accent-inverted: var(--ff-accent-foreground, #000);
-  --text-normal: var(--ff-tag-color, #dfdfdf);
+  --text-on-accent-inverted: var(--ff-accent-foreground);
+  --text-normal: var(--ff-tag-color);
   --icon-color: var(--text-normal);
   --icon-color-hover: var(--text-normal);
   --icon-color-focused: var(--text-normal);
@@ -483,14 +839,14 @@ body.theme-dark .workspace-split.mod-root {
 
 /* 侧栏和 Notebook Navigator 共用同一底色。 */
 body.theme-dark .workspace-split.mod-sidedock {
-  --background-primary: var(--ff-frame-background, #0e0e10);
+  --background-primary: var(--ff-frame-background);
   --background-secondary: var(--background-primary);
   --nn-theme-nav-bg: var(--background-primary);
   --nn-theme-list-bg: var(--background-primary);
 }
 
-/* 定位已打开的文件时，主视图标签沿用原底色，取消短暂的黄色闪烁。 */
-body.theme-dark .workspace-split.mod-root .workspace-tab-header.is-flashing {
+/* 定位文件时保留标签原底色。 */
+body.theme-dark .workspace-tab-header.is-flashing {
   --highlight-background: transparent;
   --highlight-mix-blend-mode: normal;
 
@@ -502,7 +858,7 @@ body.theme-dark .workspace-split.mod-root .workspace-tab-header.is-flashing {
 }
 
 /* 标签组与所在视图共用底色，只有标签组外的空白使用纯黑。 */
-body.theme-dark .workspace-split:is(.mod-sidedock, .mod-root) .workspace-tab-header-container {
+body.theme-dark .workspace-tab-header-container {
   --tab-container-background: var(--ff-tab-strip-background);
   --sidebar-tab-container-background: var(--tab-container-background);
   --tab-background-active: #d3d3d5;
@@ -520,13 +876,14 @@ body.theme-dark .workspace-split:is(.mod-sidedock, .mod-root) .workspace-tab-hea
     background-color: var(--background-primary);
   }
 
-  & .workspace-tab-header {
+  /* 标签列统一管理选中状态，鼠标经过时保持选中底色。 */
+  & .workspace-tab-header-container-inner > .workspace-tab-header {
     --tab-inner-background-hover: transparent;
     --tab-inner-background-active: transparent;
 
     padding-block: 0;
 
-    --icon-color: var(--ff-dv-header, #808390);
+    --icon-color: var(--ff-dv-header);
     --icon-color-hover: var(--icon-color);
     --icon-color-focused: var(--icon-color);
     --tab-text-color-focused: var(--icon-color);
@@ -547,6 +904,7 @@ body.theme-dark .workspace-split:is(.mod-sidedock, .mod-root) .workspace-tab-hea
       /* 浅灰选中底固定配黑色文字和图标，独立于全局强调色。 */
       --tab-text-color-active: #000;
       --icon-color: var(--tab-text-color-active);
+      --icon-opacity-hover: var(--icon-opacity);
 
       background-color: var(--tab-background-active);
       border-radius: var(--size-2-1);
@@ -812,78 +1170,6 @@ body.theme-dark.ff-container-scanlines .canvas-wrapper.ff-canvas-background-text
   opacity: var(--ff-scanline-opacity, 0.12);
 }
 
-/* ===== 按钮与交互状态 ===== */
-
-/* 功能栏和状态栏使用强调色底，文字和图标共用前景色。 */
-
-body.theme-dark :is(.workspace-ribbon.mod-primary, .status-bar) {
-  --icon-color: var(--text-on-accent);
-  --icon-color-hover: var(--icon-color);
-  --icon-color-focused: var(--icon-color);
-  --icon-color-active: var(--icon-color);
-  --text-normal: var(--text-on-accent);
-  --text-muted: var(--text-on-accent);
-  --text-faint: var(--text-on-accent);
-  --text-accent: var(--text-on-accent);
-  --text-accent-hover: var(--text-on-accent);
-
-  color: var(--text-on-accent);
-}
-
-body.theme-dark :is(.workspace-ribbon.mod-primary, .status-bar)
-:is(.clickable-icon, .status-bar-item.mod-clickable, .workspace-switcher) {
-  background-color: transparent;
-
-  &:hover {
-    background-color: var(--ff-accent-button-hover, #86B604);
-  }
-
-  & svg {
-    opacity: var(--icon-opacity);
-  }
-}
-
-/* 通用按钮不接管功能栏、状态栏和 Callout 标题。 */
-body.theme-dark :is(
-  button, .clickable-icon, .extra-setting-button, .titlebar-button:not(.mod-close)
-):not(:where(.workspace-ribbon.mod-primary *, .status-bar *, .callout-title *)) {
-  --text-color: var(--ff-button-foreground, var(--ff-tag-color, #dfdfdf));
-  --icon-color: var(--text-color);
-  --icon-color-hover: var(--icon-color);
-  --icon-color-active: var(--icon-color);
-  --icon-color-focused: var(--icon-color);
-  --icon-opacity: 1;
-  --icon-opacity-hover: 1;
-
-  color: var(--text-color);
-  background-color: transparent;
-  box-shadow: none;
-
-  &:is(
-    :hover, .is-active, .is-selected, .has-active-menu, [aria-pressed="true"],
-    [aria-expanded="true"]:where(:not(.nn-list-group-header-collapse-button))
-  ) {
-    --ff-button-foreground: var(--ff-tag-color, #dfdfdf);
-
-    background-color: var(--ff-button-selected, #1e1f24);
-  }
-
-  &:hover {
-    background-color: var(--ff-button-hover, #272930);
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
-  }
-}
-
-/* 窗口关闭按钮的悬停底色跟随原生强调色。 */
-
-body.theme-dark .titlebar-button.mod-close:hover {
-  background-color: var(--color-accent);
-  color: var(--text-on-accent);
-}
-
 /* ===== 链接、标签与滚动条 ===== */
 
 /* 链接仅在悬停时显示下划线，颜色沿用所在容器的链接色。 */
@@ -904,10 +1190,15 @@ body.theme-dark :where(
 }
 
 /* 原生未解析链接悬停时会变亮，高亮文本内的链接也有独立前景色。 */
-body.theme-dark :is(.markdown-rendered, .metadata-property-value) .internal-link.is-unresolved:hover,
-body.theme-dark .markdown-source-view.mod-cm6 .is-unresolved:hover {
-  color: var(--link-unresolved-color);
-  opacity: var(--link-unresolved-opacity);
+body.theme-dark .internal-link.is-unresolved,
+body.theme-dark .markdown-source-view.mod-cm6 .is-unresolved {
+  &,
+  &:hover {
+    color: var(--link-unresolved-color);
+    opacity: var(--link-unresolved-opacity);
+  }
+
+  &:hover { text-decoration: underline; }
 }
 
 body.theme-dark .markdown-rendered mark .internal-link:not(.is-unresolved) {
@@ -932,8 +1223,7 @@ body.theme-dark {
 
 /* 同级的标签可能直接相邻，也可能各自包在 span 中。
    分别匹配后面或前面还有标签的项，只给其中的标签留上下间距。 */
-body.theme-dark :where(.markdown-rendered, .dataview, .block-language-dataview, .block-language-dataviewjs)
-:where(
+body.theme-dark :where(
   :is(a.tag, span):has(~ a.tag, ~ span a.tag),
   :is(a.tag, span:has(a.tag)) ~ :is(a.tag, span)
 ) {
@@ -951,11 +1241,11 @@ body.theme-dark :where(.markdown-rendered, .dataview, .block-language-dataview, 
 
 body.theme-dark {
   --scrollbar-width: var(--ff-scrollbar-width, 10px);
-  --scrollbar-height: var(--ff-scrollbar-width, 10px);
+  --scrollbar-height: var(--scrollbar-width);
   --scrollbar-radius: 0px;
   --scrollbar-border-width: 0px;
-  --scrollbar-bg: var(--ff-scrollbar-track, #191a1e);
-  --scrollbar-thumb-bg: var(--ff-button-hover, #272930);
+  --scrollbar-bg: var(--ff-scrollbar-track);
+  --scrollbar-thumb-bg: var(--ff-button-hover);
   --scrollbar-active-thumb-bg: var(--scrollbar-thumb-bg);
 }
 
@@ -963,24 +1253,329 @@ body.theme-dark.styled-scrollbars ::-webkit-scrollbar-track {
   background-color: var(--scrollbar-bg);
 }
 
-/* ===== 设置窗口与标准控件 ===== */
+/* ===== 按钮与交互状态 ===== */
+
+/* 功能栏和状态栏使用强调色底，文字和图标共用前景色。 */
+
+body.theme-dark :is(.workspace-ribbon.mod-primary, .status-bar) {
+  --icon-color: var(--text-on-accent);
+  --icon-color-hover: var(--icon-color);
+  --icon-color-focused: var(--icon-color);
+  --icon-color-active: var(--icon-color);
+  --text-normal: var(--text-on-accent);
+  --text-muted: var(--text-on-accent);
+  --text-faint: var(--text-on-accent);
+  --text-accent: var(--text-on-accent);
+  --text-accent-hover: var(--text-on-accent);
+
+  color: var(--text-on-accent);
+}
+
+body.theme-dark :is(.workspace-ribbon.mod-primary, .status-bar)
+:is(.clickable-icon, .status-bar-item.mod-clickable, .workspace-switcher) {
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--ff-accent-button-hover);
+  }
+
+  & svg {
+    opacity: var(--icon-opacity);
+  }
+}
+
+/* 文字按钮默认深灰，设置区提供专用底色。危险操作沿用原生样式。 */
+body.theme-dark :is(
+  button, input[type="button"], input[type="submit"], input[type="reset"],
+  .text-icon-button[role="button"], input.pcr-save, input.pcr-cancel, input.pcr-clear,
+  .clickable-icon, .extra-setting-button, .titlebar-button
+):not(:where(
+  .mod-warning, .dropdown, .combobox-button, .titlebar-button.mod-close,
+  .workspace-ribbon.mod-primary *, .status-bar *, .callout-title *
+)) {
+  --text-color: var(--ff-tag-color);
+  --icon-color: var(--text-color);
+  --icon-color-hover: var(--icon-color);
+  --icon-color-active: var(--icon-color);
+  --icon-color-focused: var(--icon-color);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+
+  color: var(--text-color);
+  background-color: var(--ff-action-background, var(--ff-button-selected));
+  box-shadow: none;
+
+  /* 图标按钮只在设置行内使用实底，搜索栏图标沿用搜索框的前景色。 */
+  &:is(.clickable-icon, .extra-setting-button, .titlebar-button):where(
+    :not(.setting-item-control *), .search-input-container *
+  ) {
+    --text-color: var(--ff-button-foreground, var(--ff-tag-color));
+    background-color: transparent;
+  }
+
+  &:is(
+    .is-active, .is-selected, .has-active-menu, [aria-pressed="true"],
+    [aria-expanded="true"]:where(:not(.nn-list-group-header-collapse-button))
+  ) {
+    --text-color: var(--ff-tag-color);
+    background-color: var(--ff-button-selected);
+  }
+
+  &:is(.mod-cta, [type="submit"], .pcr-save):where(:not(.clickable-icon, .extra-setting-button)) {
+    --text-color: var(--text-on-accent);
+    --ff-action-hover: var(--ff-accent-button-hover);
+    background-color: var(--color-accent);
+  }
+
+  &:not(:disabled, [aria-disabled="true"], .is-disabled, .mod-disabled):hover {
+    --ff-button-foreground: var(--ff-tag-color);
+    background-color: var(--ff-action-hover, var(--ff-button-hover));
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+  }
+}
+
+/* 窗口关闭按钮的悬停底色跟随原生强调色。 */
+
+body.theme-dark .titlebar-button.mod-close:hover {
+  background-color: var(--color-accent);
+  color: var(--text-on-accent);
+}
+
+/* ===== 输入框与搜索框 ===== */
+
+/* 普通输入框保留各场景的底色。搜索框在后面按类型统一。 */
+body.theme-dark :is(input, textarea):not(
+  [type="checkbox"], [type="radio"], [type="range"], [type="color"],
+  [type="button"], [type="submit"], [type="reset"]
+) {
+  &:where(.block-language-dataview *, .block-language-dataviewjs *, .dataview *) {
+    background: var(--ff-frame-background);
+    color: var(--ff-tag-color);
+  }
+
+  &:where(.setting-item:not(.setting-item-heading) > .setting-item-control *):not([type="file"]) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-color: transparent;
+    border-radius: var(--ff-settings-inner-radius);
+
+    color: #000;
+    background-color: var(--ff-dv-background);
+    box-shadow: inset 0 0 0 1px var(--ff-button-selected);
+
+    &:focus {
+      box-shadow: inset 0 0 0 1px var(--ff-button-selected), 0 0 0 2px var(--color-accent);
+    }
+  }
+
+  &:is(
+    [type="search"], .search-input-container input, [role="searchbox"], .prompt-input,
+    .nn-search-input, .nn-icon-search-input, .floating-toc-search-input
+  ) {
+    color: #000;
+    caret-color: currentColor;
+    background-color: var(--ff-dv-background);
+    border-color: transparent;
+    border-radius: var(--ff-settings-radius);
+    box-shadow: none;
+
+    /* 独立搜索框按内容区布局，带搜索容器的输入仍由容器撑满。 */
+    &:where(.setting-item-control > input) { width: auto; }
+
+    &::placeholder {
+      color: #000;
+      opacity: 0.65;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+    }
+
+    &:where(.document-search-input.mod-no-match *) {
+      border-color: var(--text-error);
+    }
+  }
+}
+
+/* 保留各处搜索图标、查找计数和快捷键的位置。 */
+body.theme-dark :is(.search-input-container, .prompt-input-container, .nn-search-input-container) {
+  --search-icon-color: #000;
+  --search-input-radius: var(--ff-settings-radius);
+  --search-clear-button-color: #000;
+  --ff-button-foreground: #000;
+  --text-normal: #000;
+  --text-muted: #000;
+  --text-faint: #000;
+  --icon-color: #000;
+  --nn-theme-list-header-breadcrumb-color: #000;
+  --nn-theme-list-search-active-bg: var(--ff-dv-background);
+
+  color: #000;
+}
+
+/* ===== 开关与下拉框 ===== */
+
+/* 紧凑开关保留原生尺寸，所有开关共用配色和滑块形状。 */
+body.theme-dark .checkbox-container {
+  --toggle-thumb-opacity-active: 1;
+  --toggle-thumb-scale-active: 1;
+  --toggle-radius: var(--ff-toggle-radius, 5px);
+  --toggle-thumb-radius: var(--ff-toggle-thumb-radius, 3px);
+  --toggle-thumb-color: var(--ff-dv-background);
+
+  background-color: var(--ff-button-selected);
+  box-shadow: none;
+
+  &:not(.mod-small) {
+    --toggle-width: var(--ff-toggle-width, 38px);
+    --toggle-thumb-width: var(--ff-toggle-thumb-size, 14px);
+    --toggle-thumb-height: var(--toggle-thumb-width);
+    --toggle-border-width: 3px;
+  }
+
+  &:not(.is-enabled, .is-disabled, [aria-disabled="true"], :has(input:disabled)):hover {
+    --toggle-thumb-color: color-mix(
+      in srgb,
+      var(--ff-dv-background) 80%,
+      var(--ff-settings-category-background)
+    );
+  }
+
+  &.is-enabled {
+    --toggle-thumb-color: var(--color-accent);
+  }
+
+  &::after {
+    box-shadow: none;
+  }
+}
+
+/* 设置名称、下拉框和组合选择框共用同一底色。 */
+body.theme-dark :is(select, .dropdown, .combobox-button):not(.mod-error) {
+  --text-muted: var(--ff-tag-color);
+  --icon-color: var(--text-muted);
+
+  color: var(--text-muted);
+  background-color: var(--ff-callout-body-background);
+  border-color: transparent;
+  border-radius: var(--ff-settings-inner-radius);
+  box-shadow: none;
+
+  &:is(select, .dropdown) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1h10L6 7z' fill='%23dfdfdf'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 12px 8px;
+    background-position: right 12px center;
+  }
+
+  & option {
+    color: var(--ff-tag-color);
+    background-color: var(--ff-callout-body-background);
+  }
+
+  &:is(:focus-visible, :open, .has-focus) {
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+}
+
+/* 可样式化原生 select 保留选择、键盘与 change 事件，弹层共用滚动条角色。 */
+
+@supports (appearance: base-select) {
+  body.theme-dark.ff-settings-native-picker select {
+    appearance: base-select;
+    align-items: center;
+
+    &::picker-icon,
+    & option::checkmark {
+      display: none;
+    }
+
+    &::picker(select) {
+      appearance: base-select;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--ff-tag-color);
+      background-color: var(--ff-callout-body-background);
+    }
+
+    &::picker(select)::-webkit-scrollbar {
+      width: var(--scrollbar-width);
+      height: var(--scrollbar-height);
+    }
+
+    &::picker(select)::-webkit-scrollbar-track {
+      background-color: var(--scrollbar-bg);
+    }
+
+    &::picker(select)::-webkit-scrollbar-thumb {
+      border: 0;
+      border-radius: 0;
+      background-color: var(--scrollbar-thumb-bg);
+    }
+
+    & option:checked {
+      background-color: var(--ff-button-selected);
+    }
+
+    & option:hover {
+      background-color: var(--ff-button-hover);
+    }
+  }
+}
+
+/* ===== 分类导航 ===== */
+
+/* 分类导航沿用原布局，悬停比选中稍暗。 */
+
+body.theme-dark :is(.vertical-tab-nav-item, .horizontal-tab-nav-item) {
+  color: var(--ff-tag-color);
+  background-color: transparent;
+
+  &:is(.is-active, :hover) {
+    --icon-color: #000;
+
+    color: #000;
+    background-color: var(--ff-settings-category-background);
+  }
+
+  &:hover:not(.is-active) {
+    background-color: color-mix(in srgb, var(--ff-settings-category-background) 78%, var(--ff-frame-background));
+  }
+
+  & .vertical-tab-nav-item-icon {
+    color: inherit;
+  }
+}
+
+/* ===== 设置窗口与分组布局 ===== */
 
 /* 设置弹窗外壳与侧栏共用底色；内部控件由下方规则统一。 */
 
 body.theme-dark .modal.mod-settings {
-  --settings-background: var(--ff-frame-background, #0e0e10);
+  --settings-background: var(--ff-frame-background);
   --modal-sidebar-background: var(--settings-background);
+  --ff-action-background: var(--ff-callout-body-background);
 }
 
 body.theme-dark .modal.mod-settings .vertical-tab-content {
   background-color: var(--settings-background);
 }
 
+/* 保留设置子页的吸顶返回栏，去掉下缘阴影。 */
+body.theme-dark .setting-page-titlebar {
+  box-shadow: none;
+}
+
 /* 原生与插件的标准设置行：深色名称区、浅灰控件区；控件保持原生行为。 */
 
 body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-control:not(:empty)) {
-  --ff-setting-start-radius: var(--ff-settings-radius, 8px);
-  --ff-setting-end-radius: var(--ff-settings-radius, 8px);
+  --ff-setting-start-radius: var(--ff-settings-radius);
+  --ff-setting-end-radius: var(--ff-settings-radius);
 
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -991,16 +1586,16 @@ body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-con
   border-radius:
     var(--ff-setting-start-radius) var(--ff-setting-start-radius)
     var(--ff-setting-end-radius) var(--ff-setting-end-radius);
-  background-color: var(--ff-callout-body-background, #151619);
+  background-color: var(--ff-callout-body-background);
 
   & > .setting-item-info {
     align-self: center;
     margin: 0;
     padding: 12px 16px;
-    color: var(--ff-tag-color, #dfdfdf);
+    color: var(--ff-tag-color);
 
-    --setting-item-name-color: var(--ff-tag-color, #dfdfdf);
-    --text-muted: var(--ff-tag-color, #dfdfdf);
+    --setting-item-name-color: var(--ff-tag-color);
+    --text-muted: var(--ff-tag-color);
   }
 
   & > .setting-item-control {
@@ -1021,50 +1616,15 @@ body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-con
     border-radius: 0;
     border-start-end-radius: var(--ff-setting-start-radius);
     border-end-end-radius: var(--ff-setting-end-radius);
-    background-color: var(--ff-dv-background, #9a9da6);
+    background-color: var(--ff-dv-background);
     color: #000;
 
-    & :is(
-      input:not(
-        [type="checkbox"], [type="radio"], [type="range"], [type="color"],
-        [type="file"], [type="button"], [type="submit"], [type="reset"]
-      ),
-      textarea, select
-    ) {
+    & :is(select, .dropdown, .combobox-button) {
       width: 100%;
       min-width: 0;
       max-width: 100%;
-      border-color: transparent;
-      border-radius: var(--ff-settings-inner-radius, 4px);
 
-      &:not(select) {
-        color: #000;
-        background-color: var(--ff-dv-background, #9a9da6);
-        box-shadow: inset 0 0 0 1px var(--ff-button-selected, #1e1f24);
-      }
-
-      /* :where 保持原先焦点规则的优先级，插件标准输入框不受额外覆盖。 */
-      &:where(:not(select)):focus {
-        box-shadow: inset 0 0 0 1px var(--ff-button-selected, #1e1f24), 0 0 0 2px var(--color-accent);
-      }
-
-      &:is(select) {
-        color: var(--ff-tag-color, #dfdfdf);
-        background-color: var(--ff-callout-body-background, #151619);
-      }
-    }
-
-    & select {
-      box-shadow: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1h10L6 7z' fill='%23dfdfdf'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-size: 12px 8px;
-      background-position: right 12px center;
-      padding-inline-end: 32px;
-
-      &:is(:focus-visible, :open) {
-        box-shadow: 0 0 0 2px var(--color-accent);
-      }
+      &:is(select, .dropdown) { padding-inline-end: 32px; }
     }
 
     /* 设置行只定义按钮形状与焦点，配色与弹窗操作共用。 */
@@ -1072,12 +1632,8 @@ body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-con
       button, .clickable-icon, .extra-setting-button,
       input[type="button"], input[type="submit"], input[type="reset"]
     ) {
-      border-radius: var(--ff-settings-inner-radius, 4px);
+      border-radius: var(--ff-settings-inner-radius);
       box-shadow: none;
-
-      &:is(.clickable-icon, .extra-setting-button) {
-        --ff-action-background: var(--ff-callout-body-background, #151619);
-      }
 
       &:focus-visible {
         box-shadow: 0 0 0 2px var(--color-accent);
@@ -1097,14 +1653,14 @@ body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-con
 
     margin-block: 0;
 
-    &:first-child { --ff-setting-start-radius: var(--ff-settings-radius, 8px); }
-    &:last-child { --ff-setting-end-radius: var(--ff-settings-radius, 8px); }
+    &:first-child { --ff-setting-start-radius: var(--ff-settings-radius); }
+    &:last-child { --ff-setting-end-radius: var(--ff-settings-radius); }
 
     &::before {
       left: 0;
       right: 0;
       top: 0;
-      border-top: var(--border-width, 1px) solid var(--ff-frame-background, #0e0e10);
+      border-top: var(--border-width, 1px) solid var(--ff-frame-background);
     }
   }
 
@@ -1124,7 +1680,7 @@ body.theme-dark .setting-item:not(.setting-item-heading):has(> .setting-item-con
 /* 分组外圈统一圆角；内部行和控件不再各自留下圆角缺口。 */
 
 body.theme-dark .setting-group {
-  --setting-items-radius: var(--ff-settings-radius, 8px);
+  --setting-items-radius: var(--ff-settings-radius);
 }
 
 body.theme-dark .setting-group .setting-items {
@@ -1136,41 +1692,11 @@ body.theme-dark .setting-group .setting-items {
 
 body.theme-dark .setting-group .setting-group-search {
   border: 0;
-  background-color: var(--ff-callout-body-background, #151619);
+  background-color: var(--ff-callout-body-background);
 
   &:is(:last-child, :has(+ .setting-items:empty)) {
-    border-end-start-radius: var(--ff-settings-radius, 8px);
-    border-end-end-radius: var(--ff-settings-radius, 8px);
-  }
-}
-
-/* 设置搜索框共用配色；左侧导航与右侧分组保持各自原生布局。 */
-
-body.theme-dark :is(.setting-group .setting-group-search, .modal.mod-settings .setting-search-container) .search-input-container {
-  --search-icon-color: #000;
-  --search-input-radius: var(--ff-settings-radius, 8px);
-  --ff-button-foreground: #000;
-  --text-normal: #000;
-  --text-muted: #000;
-  --text-faint: #000;
-
-  background-color: var(--ff-dv-background, #9a9da6);
-  color: #000;
-
-  & input {
-    color: #000;
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-
-  & input::placeholder {
-    color: #000;
-    opacity: 0.65;
-  }
-
-  &:focus-within {
-    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+    border-end-start-radius: var(--ff-settings-radius);
+    border-end-end-radius: var(--ff-settings-radius);
   }
 }
 
@@ -1178,132 +1704,13 @@ body.theme-dark :is(.setting-group .setting-group-search, .modal.mod-settings .s
 
 body.theme-dark .setting-group-filter:not(.mod-error) {
   border-color: transparent;
-  border-radius: var(--ff-settings-radius, 8px);
-  color: var(--ff-tag-color, #dfdfdf);
+  border-radius: var(--ff-settings-radius);
+  color: var(--ff-tag-color);
   background-color: transparent;
 
   &:is(.is-active, :hover) {
     color: #000;
-    background-color: var(--ff-settings-category-background, #d3d3d5);
-  }
-}
-
-/* 复用旧外观的设置开关形状与状态；不改图谱和原生属性控件。 */
-
-body.theme-dark .setting-item-control .checkbox-container:where(:not(.graph-controls *)) {
-  --toggle-width: var(--ff-toggle-width, 38px);
-  --toggle-s-width: var(--ff-toggle-width, 38px);
-  --toggle-thumb-width: var(--ff-toggle-thumb-size, 14px);
-  --toggle-s-thumb-width: var(--ff-toggle-thumb-size, 14px);
-  --toggle-thumb-height: var(--ff-toggle-thumb-size, 14px);
-  --toggle-s-thumb-height: var(--ff-toggle-thumb-size, 14px);
-  --toggle-border-width: 3px;
-  --toggle-s-border-width: 3px;
-  --toggle-radius: var(--ff-toggle-radius, 5px);
-  --toggle-thumb-radius: var(--ff-toggle-thumb-radius, 3px);
-  --toggle-thumb-color: var(--ff-dv-background, #9a9da6);
-
-  background-color: var(--ff-button-selected, #1e1f24);
-  box-shadow: none;
-
-  &:not(.is-enabled, .is-disabled, [aria-disabled="true"], :has(input:disabled)):hover {
-    --toggle-thumb-color: color-mix(
-      in srgb,
-      var(--ff-dv-background, #9a9da6) 80%,
-      var(--ff-settings-category-background, #d3d3d5)
-    );
-  }
-
-  &.is-enabled {
-    --toggle-thumb-color: var(--color-accent);
-  }
-
-  &::after {
-    box-shadow: none;
-  }
-}
-
-/* 设置开关按住时保持滑块尺寸、位置和透明度；启停位移与悬停仍使用原生行为。 */
-
-body.theme-dark .setting-item .setting-item-control
-.checkbox-container:where(:not(.graph-controls *)):not(.is-disabled):active::after {
-  width: var(--ff-toggle-thumb-size, 14px);
-  height: var(--ff-toggle-thumb-size, 14px);
-  margin-top: var(--toggle-border-width, 3px);
-  left: 0;
-  opacity: 1;
-}
-
-body.theme-dark .setting-item-control select option {
-  color: var(--ff-tag-color, #dfdfdf);
-  background-color: var(--ff-callout-body-background, #151619);
-}
-
-/* 可样式化原生 select 保留选择、键盘与 change 事件，弹层共用滚动条角色。 */
-
-@supports (appearance: base-select) {
-  body.theme-dark.ff-settings-native-picker .setting-item-control select {
-    appearance: base-select;
-    align-items: center;
-
-    &::picker-icon,
-    & option::checkmark {
-      display: none;
-    }
-
-    &::picker(select) {
-      appearance: base-select;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      color: var(--ff-tag-color, #dfdfdf);
-      background-color: var(--ff-callout-body-background, #151619);
-    }
-
-    &::picker(select)::-webkit-scrollbar {
-      width: var(--ff-scrollbar-width, 10px);
-      height: var(--ff-scrollbar-width, 10px);
-    }
-
-    &::picker(select)::-webkit-scrollbar-track {
-      background-color: var(--scrollbar-bg);
-    }
-
-    &::picker(select)::-webkit-scrollbar-thumb {
-      border: 0;
-      border-radius: 0;
-      background-color: var(--scrollbar-thumb-bg);
-    }
-
-    & option:checked {
-      background-color: var(--ff-button-selected, #1e1f24);
-    }
-
-    & option:hover {
-      background-color: var(--ff-button-hover, #272930);
-    }
-  }
-}
-
-/* 分类导航沿用原位置与交互，只统一默认、选中与悬停的表面。 */
-
-body.theme-dark .modal.mod-settings :is(.vertical-tab-nav-item, .horizontal-tab-nav-item) {
-  color: var(--ff-tag-color, #dfdfdf);
-  background-color: transparent;
-
-  &:is(.is-active, :hover) {
-    --icon-color: #000;
-
-    color: #000;
-    background-color: var(--ff-settings-category-background, #d3d3d5);
-  }
-
-  &.vertical-tab-nav-item:hover:not(.is-active) {
-    background-color: color-mix(in srgb, var(--ff-settings-category-background, #d3d3d5) 78%, var(--settings-background));
-  }
-
-  & .vertical-tab-nav-item-icon {
-    color: inherit;
+    background-color: var(--ff-settings-category-background);
   }
 }
 
@@ -1325,62 +1732,19 @@ body.theme-dark :is(
   .pdf-findbar,
   .pdf-findbar-settings
 ) {
-  background-color: var(--ff-frame-background, #0e0e10);
-}
-
-/* 弹窗只指定操作区底色，内嵌设置行也继承此值。 */
-body.theme-dark :is(.modal:not(.mod-settings), .prompt, .pcr-app) {
-  --ff-action-background: var(--ff-button-selected, #1e1f24);
-}
-
-/* 设置与弹窗共用操作按钮的文字、图标及悬停配色。 */
-body.theme-dark .setting-item:not(.setting-item-heading) > .setting-item-control
-:is(
-  button, .clickable-icon, .extra-setting-button,
-  input[type="button"], input[type="submit"], input[type="reset"]
-),
-body.theme-dark :is(.modal:not(.mod-settings), .prompt)
-:is(
-  button, input[type="button"], input[type="submit"], input[type="reset"],
-  .text-icon-button[role="button"]
-):not(:where(.clickable-icon, .extra-setting-button, .callout-title *)),
-body.theme-dark .pcr-app .pcr-interaction :is(input.pcr-save, input.pcr-cancel, input.pcr-clear) {
-  --ff-button-foreground: var(--ff-tag-color, #dfdfdf);
-  --text-color: var(--ff-button-foreground);
-  --icon-color: var(--ff-button-foreground);
-  --icon-color-hover: var(--icon-color);
-  --icon-color-active: var(--icon-color);
-  --icon-color-focused: var(--icon-color);
-
-  color: var(--ff-button-foreground);
-  background-color: var(--ff-action-background, var(--ff-callout-body-background, #151619));
-
-  &:not(:disabled, [aria-disabled="true"], .is-disabled):hover {
-    background-color: var(--ff-button-hover, #272930);
-  }
-
-  /* 仅识别明确的主操作、表单提交和取色器保存标记。 */
-  &:where(.modal:not(.mod-settings) *, .prompt *, .pcr-app *):is(.mod-cta, [type="submit"], .pcr-save) {
-    --ff-button-foreground: var(--text-on-accent);
-
-    background-color: var(--color-accent);
-
-    &:not(:disabled, [aria-disabled="true"], .is-disabled):hover {
-      background-color: var(--ff-accent-button-hover, #86B604);
-    }
-  }
+  background-color: var(--ff-frame-background);
 }
 
 /* 提示与通知独立使用纯黑底灰字，不改变菜单、建议列表和笔记预览。 */
 
 body.theme-dark :is(.tooltip, .notice) {
   --tooltip-background: #000;
-  --tooltip-color: var(--ff-dv-background, #9a9da6);
+  --tooltip-color: var(--text-normal);
   --notice-background: #000;
-  --notice-color: var(--ff-dv-background, #9a9da6);
+  --notice-color: var(--text-normal);
   --background-modifier-message: #000;
   --background-modifier-error: #000;
-  --text-normal: var(--ff-dv-background, #9a9da6);
+  --text-normal: var(--ff-dv-background);
   --text-muted: var(--text-normal);
   --text-accent: var(--text-normal);
   --text-accent-hover: var(--text-normal);
@@ -1409,7 +1773,7 @@ body.theme-dark.ff-heading-grayscale
   .callout-title *, .block-language-dataview *, .block-language-dataviewjs *,
   .dataview *, .inline-title *
 )) {
-  --ff-heading-light: var(--ff-tag-color, #dfdfdf);
+  --ff-heading-light: var(--ff-tag-color);
   --ff-heading-dark: var(--ff-heading-darkest, #808080);
 
   color: var(--ff-heading-ink);
@@ -1447,7 +1811,7 @@ body.theme-dark .markdown-rendered pre {
 
 /* 分割线沿用旧版 8px 紧凑间距；只调整留白，不修改线条外观。 */
 
-body.theme-dark .markdown-preview-view hr {
+body.theme-dark .markdown-rendered hr {
   margin-block: var(--ff-divider-gap, 8px);
 }
 
@@ -1471,14 +1835,14 @@ table:where(:not(.dataview, .table-view-table, .dataview *, .block-language-data
   --table-border-width: 0px;
 
   /* 原生选框向外扩展边线宽度，外圈半径需同步增大。 */
-  --table-selection-border-radius: calc(var(--ff-table-radius, 8px) + var(--table-selection-border-width));
+  --table-selection-border-radius: calc(var(--ff-table-radius) + var(--table-selection-border-width));
 
   border-collapse: separate;
   border-spacing: 0;
 
   /* 整表填充层不外扩，直接沿用表格轮廓半径；颜色保持原状。 */
   &::after {
-    border-radius: var(--ff-table-radius, 8px);
+    border-radius: var(--ff-table-radius);
   }
 
   /* 由单元格绘制实色与圆角，避免裁切编辑层、拖拽及选框。 */
@@ -1495,7 +1859,7 @@ table:where(:not(.dataview, .table-view-table, .dataview *, .block-language-data
   }
 
   & > tbody > tr > td {
-    background-color: var(--ff-callout-body-background, #151619);
+    background-color: var(--ff-callout-body-background);
   }
 
   & > tbody > tr:nth-child(odd) > td {
@@ -1503,19 +1867,19 @@ table:where(:not(.dataview, .table-view-table, .dataview *, .block-language-data
   }
 
   & > thead > tr:first-child > th:first-child {
-    border-start-start-radius: var(--ff-table-radius, 8px);
+    border-start-start-radius: var(--ff-table-radius);
   }
 
   & > thead > tr:first-child > th:last-child {
-    border-start-end-radius: var(--ff-table-radius, 8px);
+    border-start-end-radius: var(--ff-table-radius);
   }
 
   & > tbody > tr:last-child > td:first-child {
-    border-end-start-radius: var(--ff-table-radius, 8px);
+    border-end-start-radius: var(--ff-table-radius);
   }
 
   & > tbody > tr:last-child > td:last-child {
-    border-end-end-radius: var(--ff-table-radius, 8px);
+    border-end-end-radius: var(--ff-table-radius);
   }
 }
 
@@ -1523,7 +1887,7 @@ table:where(:not(.dataview, .table-view-table, .dataview *, .block-language-data
 
 /* 普通 Callout 共用正文底色，编辑片段单独处理内距。 */
 body.theme-dark .callout {
-  --callout-content-background: var(--ff-callout-body-background, #151619);
+  --callout-content-background: var(--ff-callout-body-background);
 
   &:where(:not(.ce-columns)) {
     --callout-padding: 0;
@@ -1561,20 +1925,20 @@ body.theme-dark .callout:where(:not(.ce-columns, .ce-plain, .ce-fixed-cover)) {
 /* 原生深色 Callout 按 OKLab 色差匹配指定色板；灰色引用共用 Dataview 标题底色。 */
 
 body.theme-dark {
-  --callout-default: var(--ff-callout-blue, #0769E5);
-  --callout-info: var(--ff-callout-blue, #0769E5);
-  --callout-todo: var(--ff-callout-blue, #0769E5);
-  --callout-summary: var(--ff-callout-cyan, #07C5D8);
-  --callout-tip: var(--ff-callout-cyan, #07C5D8);
-  --callout-important: var(--ff-callout-cyan, #07C5D8);
+  --callout-default: var(--ff-callout-blue);
+  --callout-info: var(--ff-callout-blue);
+  --callout-todo: var(--ff-callout-blue);
+  --callout-summary: var(--ff-callout-cyan);
+  --callout-tip: var(--ff-callout-cyan);
+  --callout-important: var(--ff-callout-cyan);
   --callout-success: var(--ff-callout-green, #00C52D);
-  --callout-question: var(--ff-callout-orange, #E56507);
-  --callout-warning: var(--ff-callout-orange, #E56507);
-  --callout-fail: var(--ff-callout-red, #E50709);
-  --callout-error: var(--ff-callout-red, #E50709);
-  --callout-bug: var(--ff-callout-red, #E50709);
+  --callout-question: var(--ff-callout-orange);
+  --callout-warning: var(--ff-callout-orange);
+  --callout-fail: var(--ff-callout-red);
+  --callout-error: var(--ff-callout-red);
+  --callout-bug: var(--ff-callout-red);
   --callout-example: var(--ff-callout-purple, #BA66E5);
-  --callout-quote: var(--ff-dv-header, #808390);
+  --callout-quote: var(--ff-dv-header);
 }
 
 /* 分栏、plain 与固定封面的标题仍由 Callout Enhancements 管理。 */
@@ -1677,137 +2041,13 @@ body.theme-dark.ff-callout-title-print
 
 /* ===== Dataview 配色、表格、列表、任务与卡片 ===== */
 
-/* @settings
-name: Marathon OS · Dataview Cards | 卡片视图（深色）
-id: dataview-cards-settings
-settings:
-  - id: cards-basic-settings
-    title: Cards | 卡片基础
-    type: heading
-    level: 2
-  - id: cards-min-width
-    title: Minimum card width | 卡片最小宽度
-    title.zh: 卡片最小宽度
-    type: variable-number-slider
-    default: 180
-    min: 100
-    max: 400
-    step: 10
-    format: px
-  - id: cards-padding
-    title: Card padding | 卡片内边距
-    title.zh: 卡片内边距
-    type: variable-number-slider
-    default: 1.2
-    min: 0
-    max: 3
-    step: 0.1
-    format: em
-  - id: cards-border-width
-    title: Border width | 边框宽度
-    title.zh: 边框宽度
-    type: variable-number-slider
-    default: 0
-    min: 0
-    max: 5
-    step: 0.5
-    format: px
-  - id: cards-border-radius
-    title: Border radius | 卡片圆角
-    title.zh: 卡片圆角
-    type: variable-number-slider
-    default: 6
-    min: 0
-    max: 30
-    step: 1
-    format: px
-  - id: cards-border-color
-    title: Border color | 边框颜色
-    title.zh: 边框颜色
-    type: variable-color
-    format: hex
-    default: "#4c5054"
-  - id: cards-normal-image-settings
-    title: Card Image | 普通图片
-    type: heading
-    level: 2
-  - id: cards-image-height
-    title: Image max height | 图片最大高度
-    title.zh: 图片最大高度
-    type: variable-number-slider
-    default: 400
-    min: 100
-    max: 1000
-    step: 25
-    format: px
-  - id: cards-normal-image-fit
-    title: Image fit | 普通图片显示方式
-    title.zh: 普通图片显示方式
-    type: variable-select
-    default: contain
-    options:
-      - label: Contain | 完整显示
-        value: contain
-      - label: Cover | 铺满
-        value: cover
-      - label: Fill | 拉伸
-        value: fill
-  - id: cards-cover-settings
-    title: Cards-Cover | 封面背景
-    type: heading
-    level: 2
-  - id: cards-cover-opacity
-    title: Cover opacity | 封面透明度
-    title.zh: 封面透明度
-    type: variable-number-slider
-    default: 0.18
-    min: 0
-    max: 1
-    step: 0.01
-  - id: cards-cover-overlay
-    title: Overlay strength | 背景遮罩强度
-    title.zh: 背景遮罩强度
-    type: variable-number-slider
-    default: 18
-    min: 0
-    max: 100
-    step: 1
-    format: "%"
-  - id: cards-cover-right-settings
-    title: Cards-Cover-Right | 右移封面
-    type: heading
-    level: 2
-  - id: cards-cover-right-offset
-    title: Right offset | 向右移动
-    title.zh: 向右移动
-    type: variable-number-slider
-    default: 50
-    min: 0
-    max: 100
-    step: 5
-    format: "%"
-  - id: cards-waterfall-settings
-    title: Cards-Waterfall | 瀑布流
-    type: heading
-    level: 2
-  - id: waterfall-column-width
-    title: Column width | 瀑布流列宽
-    title.zh: 瀑布流列宽
-    type: variable-number-slider
-    default: 180
-    min: 100
-    max: 400
-    step: 10
-    format: px
-*/
-
 body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs, .dataview) {
   /* Dataview 标签保留黑底浅字，其他标签仍沿用全局强调色。 */
-  --tag-background: var(--ff-frame-background, #0e0e10);
+  --tag-background: var(--ff-frame-background);
   --tag-background-hover: var(--tag-background);
-  --tag-color: var(--ff-tag-color, #dfdfdf);
+  --tag-color: var(--ff-tag-color);
   --tag-color-hover: var(--tag-color);
-  --text-normal: var(--ff-frame-background, #0e0e10);
+  --text-normal: var(--ff-frame-background);
   --text-muted: var(--text-normal);
   --text-faint: var(--text-normal);
   --text-accent: var(--text-normal);
@@ -1820,7 +2060,7 @@ body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs, .datav
   --link-external-color-hover: var(--text-normal);
   --table-text-color: var(--text-normal);
   --table-header-color: var(--text-normal);
-  --table-header-background: var(--ff-dv-header, #808390);
+  --table-header-background: var(--ff-dv-header);
   --table-header-background-hover: var(--table-header-background);
   --table-row-background-hover: transparent;
   --table-row-alt-background: transparent;
@@ -1828,23 +2068,18 @@ body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs, .datav
   --text-selection: color-mix(in srgb, var(--text-normal) 15%, transparent);
   --checkbox-border-color: var(--text-normal);
   --checkbox-border-color-hover: var(--text-normal);
-  --checkbox-color: var(--ff-frame-background, #0e0e10);
+  --checkbox-color: var(--ff-frame-background);
   --checkbox-color-hover: var(--checkbox-color);
-  --checkbox-marker-color: var(--ff-tag-color, #dfdfdf);
+  --checkbox-marker-color: var(--ff-tag-color);
   --checklist-done-color: var(--text-normal);
 
   color: var(--text-normal);
-
-  & :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea, select) {
-    background: var(--ff-frame-background, #0e0e10);
-    color: var(--ff-tag-color, #dfdfdf);
-  }
 }
 
 body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs)
 :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--ff-frame-background, #0e0e10);
-  background: var(--ff-dv-header, #808390);
+  color: var(--ff-frame-background);
+  background: var(--ff-dv-header);
 }
 
 /* 表格和列表自行绘制卡面。混合输出只给独立内容块铺底，间隙保持透明。 */
@@ -1854,7 +2089,7 @@ body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs) {
     &:has(table.dataview, ul.dataview.list-view-ul)
       > :where(div, p, span, section, article, blockquote, pre)
   ):not(:has(table.dataview, ul.dataview.list-view-ul)) {
-    background-color: var(--ff-dv-background, #9a9da6);
+    background-color: var(--ff-dv-background);
     border-radius: var(--cards-border-radius, 6px);
 
     &:has(li.dataview:is(.task-list-item, .task-list-basic-item)) {
@@ -1874,15 +2109,17 @@ body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs):not(:h
   & > :last-child { margin-bottom: 0; }
 }
 
-body.theme-dark .dataview.inline-field-key { background: var(--ff-dv-header, #808390); }
+body.theme-dark .dataview.inline-field-key { background: var(--ff-dv-header); }
 
 body.theme-dark .dataview:is(.inline-field-value, .inline-field-standalone-value, .dataview-inline-query, .dataview-inline) {
-  background: var(--ff-dv-background, #9a9da6);
+  background: var(--ff-dv-background);
 }
 
 /* 普通 TABLE 与卡片共用表格基础样式。 */
 
 body.theme-dark table.dataview.table-view-table {
+  --ff-dv-divider: 1px solid color-mix(in srgb, var(--ff-frame-background) 35%, transparent);
+
   width: 100%;
   table-layout: auto;
   border-collapse: separate;
@@ -1892,7 +2129,7 @@ body.theme-dark table.dataview.table-view-table {
   margin: 0;
   padding: 0;
   overflow: visible;
-  background: var(--ff-dv-background, #9a9da6);
+  background: var(--ff-dv-background);
   box-shadow: none;
   font-family: var(--font-text);
 
@@ -1913,8 +2150,8 @@ body.theme-dark table.dataview.table-view-table {
   }
 
   & > thead > tr > th {
-    background: var(--ff-dv-header, #808390);
-    border-bottom: 1px solid var(--ff-frame-background, #0e0e10);
+    background: var(--ff-dv-header);
+    border-bottom: 1px solid var(--ff-frame-background);
     font-weight: 700;
   }
 
@@ -1928,7 +2165,7 @@ body.theme-dark table.dataview.table-view-table {
   }
 
   & > tbody > tr:not(:last-child) > td {
-    border-bottom: 1px solid color-mix(in srgb, var(--ff-frame-background, #0e0e10) 35%, transparent);
+    border-bottom: var(--ff-dv-divider);
   }
 
   & > tbody > tr:where(:last-child) {
@@ -1944,7 +2181,7 @@ body.theme-dark table.dataview.table-view-table {
 body.theme-dark ul.dataview.list-view-ul:where(:not(.list-view-ul .list-view-ul)) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--ff-dv-gap, 12px);
+  gap: var(--ff-dv-gap);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -1955,7 +2192,7 @@ body.theme-dark ul.dataview.list-view-ul:where(:not(.list-view-ul .list-view-ul)
     padding: var(--ff-dv-container-padding, 12px);
     border: 0;
     border-radius: var(--cards-border-radius, 6px);
-    background: var(--ff-dv-background, #9a9da6);
+    background: var(--ff-dv-background);
     overflow-wrap: anywhere;
 
     &::before { content: none; }
@@ -1982,7 +2219,7 @@ body.theme-dark :is(.dataview-result-list-ul, .dataview-result-list-root-ul) {
 
 /* 任务行与分组共用间距，内距由任务所在的卡面承担。 */
 
-body.theme-dark .markdown-rendered :is(.block-language-dataview, .block-language-dataviewjs):has(
+body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs):has(
   li.dataview:is(.task-list-item, .task-list-basic-item)
 ) {
   margin-block: 0;
@@ -1991,7 +2228,7 @@ body.theme-dark .markdown-rendered :is(.block-language-dataview, .block-language
   & > div:has(> ul.contains-task-list) {
     display: flex;
     flex-direction: column;
-    gap: var(--ff-dv-task-row-gap, 8px);
+    gap: var(--ff-dv-task-row-gap);
 
     & > h4 { margin: 0; }
   }
@@ -2001,7 +2238,7 @@ body.theme-dark :is(.block-language-dataview, .block-language-dataviewjs, .datav
 ul:has(> li.dataview:is(.task-list-item, .task-list-basic-item)) {
   display: flex;
   flex-direction: column;
-  gap: var(--ff-dv-task-row-gap, 8px);
+  gap: var(--ff-dv-task-row-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2012,7 +2249,7 @@ body.theme-dark li.dataview:is(.task-list-item, .task-list-basic-item) {
   isolation: isolate;
   display: grid;
   grid-template-columns: var(--checkbox-size, 16px) minmax(0, 1fr);
-  gap: var(--ff-dv-task-row-gap, 8px);
+  gap: var(--ff-dv-task-row-gap);
   align-items: start;
   margin: 0;
   padding: 0;
@@ -2058,7 +2295,7 @@ body.theme-dark li.dataview:is(.task-list-item, .task-list-basic-item) {
     pointer-events: none;
     background: color-mix(
       in srgb,
-      var(--ff-dv-background, #9a9da6),
+      var(--ff-dv-background),
       #fff var(--ff-dv-task-hover-lighten, 8%)
     );
   }
@@ -2081,7 +2318,7 @@ table.dataview.table-view-table {
   & > tbody {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cards-min-width, 180px)), 1fr));
-    gap: var(--ff-dv-gap, 12px);
+    gap: var(--ff-dv-gap);
     margin: 0;
     padding: 0;
 
@@ -2096,7 +2333,7 @@ table.dataview.table-view-table {
       border: var(--cards-border-width, 0) solid var(--cards-border-color, #4c5054);
       border-radius: var(--cards-border-radius, 6px);
       overflow: hidden;
-      background: var(--ff-dv-background, #9a9da6);
+      background: var(--ff-dv-background);
 
       & > td {
         position: relative;
@@ -2110,11 +2347,11 @@ table.dataview.table-view-table {
 
       & > td:first-child {
         font-weight: 700;
-        background: var(--ff-dv-header, #808390);
+        background: var(--ff-dv-header);
       }
 
       & > td:not(:last-child) {
-        border-bottom: 1px solid color-mix(in srgb, var(--ff-frame-background, #0e0e10) 35%, transparent);
+        border-bottom: var(--ff-dv-divider);
       }
 
       & > td > * { margin-block: 0; }
@@ -2138,7 +2375,7 @@ body.theme-dark .Cards-Waterfall table.dataview.table-view-table > tbody {
     display: inline-flex;
     width: 100%;
     break-inside: avoid;
-    margin-bottom: var(--ff-dv-gap, 12px);
+    margin-bottom: var(--ff-dv-gap);
   }
 }
 
@@ -2188,7 +2425,7 @@ body.theme-dark :is(.Cards-Cover, .Cards-Cover-Right) table.dataview.table-view-
 
   & > td:nth-child(1 of td:not(:has(img))) {
     font-weight: 700;
-    background: var(--ff-dv-header, #808390);
+    background: var(--ff-dv-header);
   }
 
   &::after {
@@ -2196,7 +2433,7 @@ body.theme-dark :is(.Cards-Cover, .Cards-Cover-Right) table.dataview.table-view-
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: color-mix(in srgb, var(--ff-dv-background, #9a9da6) var(--cards-cover-overlay, 18%), transparent);
+    background: color-mix(in srgb, var(--ff-dv-background) var(--cards-cover-overlay, 18%), transparent);
     pointer-events: none;
   }
 }
@@ -2211,81 +2448,6 @@ body.theme-dark .Cards-Cover-Right table.dataview.table-view-table > tbody > tr 
 }
 
 /* ===== HeroTitle 字体与行为 ===== */
-
-/* @settings
-
-name: Marathon OS · HeroTitle｜主视觉标题（深色）
-id: inline-title-settings
-settings:
-  -
-    id: inline-title-font-size
-    title: Font size | 字号
-    type: variable-number
-    default: 8
-    min: 1
-    max: 12
-    step: 0.1
-    format: em
-  -
-    id: inline-title-font-weight
-    title: Font weight | 字重
-    description: 内嵌字体为固定字重；粗体由浏览器合成，不合成斜体。
-    type: variable-select
-    default: "400"
-    options:
-      - label: 常规（400）
-        value: "400"
-      - label: 粗体（700）
-        value: "700"
-  -
-    id: hero-title-position-x
-    title: Horizontal position | 水平位置
-    type: variable-number
-    default: 10
-    min: -500
-    max: 500
-    step: 1
-    format: px
-  -
-    id: hero-title-position-y
-    title: Vertical position | 垂直位置
-    type: variable-number
-    default: 60
-    min: -200
-    max: 500
-    step: 1
-    format: px
-  -
-    id: hero-title-cjk-download
-    title: Chinese display font | 中文标题字体
-    type: info-text
-    markdown: true
-    description: |-
-      站酷庆科黄油体为可选字体。下载后请在系统中安装，未安装时使用后备字体。若未生效，请重启 Obsidian。
-
-      [↓ 下载字体 / Download TTF](https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf) · [字体许可 / License](https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt)
-  -
-    id: hero-title-cjk-font
-    title: Custom Chinese font | 自定义中文字体
-    description: 可填写其他已安装的字体名称。重置后优先使用站酷庆科黄油体，英文仍使用 MARATYPE。
-    type: variable-text
-    default: 'ZCOOL QingKe HuangYou'
-  -
-    id: hero-title-letter-spacing
-    title: Letter spacing | 主视觉字间距
-    type: variable-number
-    default: 0
-    min: -0.08
-    max: 0.2
-    step: 0.01
-    format: em
-  -
-    id: hero-title-ja-font
-    title: Japanese fallback font | 日文后备字体
-    description: 默认廻想体 Next UP B；补足中文字体未覆盖的假名与汉字。需要安装作者原字体。
-    type: variable-text
-    default: 'Marathon OS Hero JA'
-*/
 
 /* HeroTitle 仅内嵌 MARATYPE，中文和日文字体均从系统读取。 */
 
@@ -2336,29 +2498,29 @@ https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt
 
 > INITIATE::LOG 772-Δ[MARATYPE]
 
-> FONT ID: maratype.otf  
-> VERSION: [PRIMORDIAL-DRAFT_07]  
-> STATUS: ██ LEAKED ██  
+> FONT ID: maratype.otf
+> VERSION: [PRIMORDIAL-DRAFT_07]
+> STATUS: ██ LEAKED ██
 > HASH: #001X-MARATYPE-SEED
 
-> DESIGN ORIGIN:  
-   ↳ designer: imago?#6712  
-   ↳ agency: metamorphosiis  
-   ↳ compiled using extracted visual fragments from BUNGIE protocol archives  
+> DESIGN ORIGIN:
+   ↳ designer: imago?#6712
+   ↳ agency: metamorphosiis
+   ↳ compiled using extracted visual fragments from BUNGIE protocol archives
    ↳ [unauthorized, unstable, beautiful]
 
-> USAGE RIGHTS:  
-   this font is released freely.  
-   no commercial restrictions.  
-   redistribution is allowed.  
-   attribution is encouraged, not required.  
+> USAGE RIGHTS:
+   this font is released freely.
+   no commercial restrictions.
+   redistribution is allowed.
+   attribution is encouraged, not required.
 
-> NOTES FROM THE SIGNAL:  
-   they thought it was just a font.  
-   they called it "Maratype".  
+> NOTES FROM THE SIGNAL:
+   they thought it was just a font.
+   they called it "Maratype".
    it is not done remembering.
 
-> OBSERVATION COUNT: 0023  
+> OBSERVATION COUNT: 0023
 :: this file has been accessed before you ::
 
 ███ END ███
@@ -2406,7 +2568,7 @@ https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt
       overflow-wrap: normal;
       word-break: keep-all;
       box-sizing: border-box;
-      color: var(--ff-scrollbar-track, #191a1e);
+      color: var(--ff-scrollbar-track);
     }
 
     @container (max-width: 800px) {
@@ -2428,43 +2590,6 @@ https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt
 }
 
 /* ===== Banner 与配套悬浮头像 ===== */
-
-/* @settings
-name: Marathon OS · Banner｜头图（深色）
-id: banner-settings
-settings:
-  - id: banner-height
-    title: Banner height | 头图高度
-    type: variable-number
-    default: 200
-    format: px
-  - id: banner-radius
-    title: Corner radius | 圆角
-    type: variable-number
-    default: 16
-    format: px
-  - id: banner-gap
-    title: Bottom spacing | 头图正文间距
-    type: variable-number
-    default: 20
-    format: px
-  - id: banner-top-gap
-    title: Top spacing | 距离窗口上边缘
-    type: variable-number
-    default: 0
-    min: 0
-    max: 200
-    step: 1
-    format: px
-  - id: banner-position-y
-    title: Vertical focal point | 头图焦点
-    type: variable-number
-    default: 50
-    min: 0
-    max: 100
-    step: 1
-    format: "%"
-*/
 
 /* Banner：仅识别原有 #banner 标记，网络与本地图片共用裁切规则。 */
 
@@ -2526,58 +2651,6 @@ body.theme-dark .markdown-preview-view p:has(
   margin-bottom: 0;
 }
 
-/* @settings
-
-name: Marathon OS · Floating Avatar｜悬浮头像（深色）
-id: floating-avatar-settings
-settings:
-  -
-    id: avatar-position-info
-    title: Avatar position | 头像位置
-    description: "avatarl = Left · avatarc = Center · avatarr = Right | avatarl = 居左 · avatarc = 居中 · avatarr = 居右"
-    type: heading
-    level: 3
-  -
-    id: bannericon-top
-    title: Vertical offset | 垂直偏移
-    type: variable-number
-    default: 7
-    format: em
-  -
-    id: bannericon-size
-    title: Avatar size | 头像尺寸
-    type: variable-number
-    default: 5
-    format: em
-  -
-    id: bannericon-radius-circle
-    title: Border radius | 圆角
-    type: variable-number
-    default: 50
-    format: px
-  -
-    id: bannericon-border-width
-    title: Border width | 描边宽度
-    type: variable-number
-    default: 0.175
-    format: em
-  -
-    id: bannericon-outline-width
-    title: PNG outline width | PNG 描边宽度
-    type: variable-number
-    default: 2
-    min: 0
-    max: 10
-    step: 1
-    format: px
-  -
-    id: bannericon-outline-color
-    title: PNG outline color | PNG 描边颜色
-    type: variable-color
-    format: hex
-    default: "#ffffff"
-*/
-
 /* 头图头像沿用 avatarl／avatarc／avatarr。Dataview 卡片内的图片由卡片布局控制。 */
 
 body.theme-dark :is(.markdown-preview-view, .markdown-source-view)
@@ -2637,9 +2710,9 @@ span:is([src$="avatarl"], [src$="avatarc"], [src$="avatarr"]):where(:not(
     background-color: transparent;
     box-shadow: none;
     filter:
-      drop-shadow(var(--bannericon-outline-width, 2px) 0 0 var(--bannericon-outline-color, #fff))
-      drop-shadow(calc(-1 * var(--bannericon-outline-width, 2px)) 0 0 var(--bannericon-outline-color, #fff))
-      drop-shadow(0 var(--bannericon-outline-width, 2px) 0 var(--bannericon-outline-color, #fff))
-      drop-shadow(0 calc(-1 * var(--bannericon-outline-width, 2px)) 0 var(--bannericon-outline-color, #fff));
+      drop-shadow(var(--bannericon-outline-width, 2px) 0 0 var(--bannericon-outline-color))
+      drop-shadow(calc(-1 * var(--bannericon-outline-width, 2px)) 0 0 var(--bannericon-outline-color))
+      drop-shadow(0 var(--bannericon-outline-width, 2px) 0 var(--bannericon-outline-color))
+      drop-shadow(0 calc(-1 * var(--bannericon-outline-width, 2px)) 0 var(--bannericon-outline-color));
   }
 }
